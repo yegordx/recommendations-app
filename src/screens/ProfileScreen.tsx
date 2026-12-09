@@ -21,8 +21,8 @@ export function ProfileScreen() {
 
   useEffect(() => {
     if (!user) return;
-    getPosts(1, 100)
-      .then((data) => setPosts(data.filter((p) => p.ownerId === user.userId)))
+    getPosts(1, 100, undefined, user.userId)
+      .then(setPosts)
       .catch(() => {})
       .finally(() => setLoading(false));
   }, [user]);

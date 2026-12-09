@@ -12,7 +12,7 @@ The backend and the recommendation engine live in a separate repository: [Recomm
 
 - **Feed** — the personal "For You" feed from `GET /api/recommendations/fyp`, with pull-to-refresh and paging; new users get trending posts until their profile builds up.
 - **Implicit signals** — a view-time tracker reports how long each post was on screen (from 0.5 s, once per post per session).
-- **Likes** — each like is an interaction with its own weight in the recommender.
+- **Likes** — real like counts from the backend; a like is a signal for the recommender, taking it back only changes the screen.
 - **Search** — text search over posts; the query itself is sent as an interest signal.
 - **Create post** — write a post and add your own tags, with suggestions from existing tags.
 - **Profile** — your posts, sign-out, language switch.
@@ -30,7 +30,7 @@ flowchart LR
     API --> DB[("PostgreSQL + pgvector")]
 ```
 
-The app talks only to `backend-api`. The JWT is kept in AsyncStorage; a `401` from the backend clears it.
+The app talks only to `backend-api`. The JWT is kept in AsyncStorage; when the backend rejects it (`401`), the app signs out and returns to the login screen.
 
 ## Setup
 

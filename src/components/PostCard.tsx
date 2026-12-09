@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Image, Pressable } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Pressable } from 'react-native';
 import { PostResponse } from '../constants/types';
 import { Avatar } from './Avatar';
 import { Colors } from '../constants/colors';
@@ -24,15 +24,16 @@ function formatCount(n: number): string {
 
 export function PostCard({ post, onPress }: Props) {
   const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(Math.floor(Math.random() * 2000));
-  const commentCount = Math.floor(Math.random() * 500);
+  const likeCount = (post.likeCount ?? 0) + (liked ? 1 : 0);
 
   async function handleLike() {
     const next = !liked;
     setLiked(next);
-    setLikeCount((c) => c + (next ? 1 : -1));
+    // A like is a signal for the recommender; taking it back only changes the screen.
+    // Dislike (type 4) is a separate, strong negative signal and is never sent from here.
+    if (!next) return;
     try {
-      await postInteraction(post.id, next ? 3 : 4);
+      await postInteraction(post.id, 3);
     } catch {}
   }
 
@@ -65,14 +66,6 @@ export function PostCard({ post, onPress }: Props) {
         <TouchableOpacity onPress={handleLike} style={styles.action}>
           <Text style={[styles.actionIcon, liked && styles.likedIcon]}>{liked ? '♥' : '♡'}</Text>
           <Text style={styles.actionCount}>{formatCount(likeCount)}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.action}>
-          <Image
-            source={require('../../assets/comment.png')}
-            style={styles.commentIcon}
-            resizeMode="contain"
-          />
-          <Text style={styles.actionCount}>{formatCount(commentCount)}</Text>
         </TouchableOpacity>
       </View>
     </Pressable>
@@ -147,11 +140,6 @@ const styles = StyleSheet.create({
   },
   likedIcon: {
     color: '#e05252',
-  },
-  commentIcon: {
-    width: 18,
-    height: 18,
-    tintColor: Colors.secondaryText,
   },
   actionCount: {
     color: Colors.secondaryText,

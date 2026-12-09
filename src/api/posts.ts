@@ -6,9 +6,10 @@ function buildExcludeQs(excludeIds?: number[]): string {
   return `&exclude=${excludeIds.join(',')}`;
 }
 
-export function getPosts(page = 1, pageSize = 20, excludeIds?: number[]) {
+export function getPosts(page = 1, pageSize = 20, excludeIds?: number[], ownerId?: number) {
+  const owner = ownerId != null ? `&ownerId=${ownerId}` : '';
   return request<PostResponse[]>(
-    `/api/posts?page=${page}&pageSize=${pageSize}${buildExcludeQs(excludeIds)}`
+    `/api/posts?page=${page}&pageSize=${pageSize}${buildExcludeQs(excludeIds)}${owner}`
   );
 }
 

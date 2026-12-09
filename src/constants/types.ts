@@ -4,6 +4,7 @@ export type PostResponse = {
   ownerId: number;
   ownerName: string;
   createdAt: string;
+  likeCount: number;
   clusterTags: { id: number; name: string }[];
   userTags: { id: number; name: string }[];
 };

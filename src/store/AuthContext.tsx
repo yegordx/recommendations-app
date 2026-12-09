@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AuthUser } from '../constants/types';
+import { setUnauthorizedHandler } from '../api/client';
 
 type AuthContextType = {
   user: AuthUser | null;
@@ -20,6 +21,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (raw) setUser(JSON.parse(raw));
       setIsLoading(false);
     });
+  }, []);
+
+  // An expired or revoked token signs the user out instead of leaving a broken session.
+  useEffect(() => {
+    setUnauthorizedHandler(() => setUser(null));
+    return () => setUnauthorizedHandler(null);
   }, []);
 
   async function signIn(u: AuthUser) {

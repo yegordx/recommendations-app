@@ -2,6 +2,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:5241';
 
+// Called when the backend rejects the saved token, so the app can return to the login screen.
+let unauthorizedHandler: (() => void) | null = null;
+
+export function setUnauthorizedHandler(handler: (() => void) | null) {
+  unauthorizedHandler = handler;
+}
+
 async function getToken(): Promise<string | null> {
   const raw = await AsyncStorage.getItem('auth');
   if (!raw) return null;
@@ -39,8 +46,9 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     clearTimeout(timeout);
   }
 
-  if (res.status === 401) {
+  if (res.status === 401 && auth) {
     await AsyncStorage.removeItem('auth');
+    unauthorizedHandler?.();
     throw new Error('UNAUTHORIZED');
   }
 
