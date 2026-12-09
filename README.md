@@ -1,52 +1,80 @@
-# Floo
+# Floo — mobile client
 
-React Native + Expo mobile client for a news recommender. Companion to an ASP.NET Core 8 backend at `http://localhost:5241`.
+A React Native + Expo app for a personalised news feed. You read short posts in a "For You" feed, like them, search, write your own posts and see your activity. Every action, down to how long a post stayed on screen, goes to the backend and shapes your next feed.
 
-## Stack
+The backend and the recommendation engine live in a separate repository: [RecommendationApi](https://github.com/yegordx/RecommendationApi).
 
-- React Native 0.81 + Expo SDK 54 (New Architecture / Fabric)
-- TypeScript
-- React Navigation: native-stack + material-top-tabs (with swipe between tabs)
-- AsyncStorage for JWT persistence
+| Design mockups | | |
+|---|---|---|
+| <img src="designs/FYPjpg.jpg" width="240"> | <img src="designs/Search.jpg" width="240"> | <img src="designs/Profile.jpg" width="240"> |
+
+## Features
+
+- **Feed** — the personal "For You" feed from `GET /api/recommendations/fyp`, with pull-to-refresh and paging; new users get trending posts until their profile builds up.
+- **Implicit signals** — a view-time tracker reports how long each post was on screen (from 0.5 s, once per post per session).
+- **Likes** — each like is an interaction with its own weight in the recommender.
+- **Search** — text search over posts; the query itself is sent as an interest signal.
+- **Create post** — write a post and add your own tags, with suggestions from existing tags.
+- **Profile** — your posts, sign-out, language switch.
+- **Analytics** — charts of your activity by type, top topics and activity by day.
+- **Sign-up** — pick broad interest categories, which seed your first feed.
+- **Two languages** — Ukrainian and English, switchable in the app.
+- Swipe between tabs and a custom tab bar.
+
+## How it connects
+
+```mermaid
+flowchart LR
+    App["Floo<br/>(this repo)"] -->|"REST + JWT<br/>EXPO_PUBLIC_API_URL"| API["backend-api<br/>:5241"]
+    API --> FYP["recommendation engine"]
+    API --> DB[("PostgreSQL + pgvector")]
+```
+
+The app talks only to `backend-api`. The JWT is kept in AsyncStorage; a `401` from the backend clears it.
 
 ## Setup
+
+You need Node.js 20+, the [RecommendationApi](https://github.com/yegordx/RecommendationApi) backend running, and either Expo Go on a phone or an Android emulator / iOS simulator.
 
 ```bash
 npm install
 cp .env.example .env
-# edit .env: set EXPO_PUBLIC_API_URL to a URL reachable from your device
 ```
 
-For Expo Go on a physical phone, set `EXPO_PUBLIC_API_URL=http://<your-wifi-ip>:5241`. Phone and computer must be on the same Wi-Fi.
+Set `EXPO_PUBLIC_API_URL` in `.env` to an address the device can reach:
 
-For Android emulator / iOS simulator on the same machine, `http://localhost:5241` works.
+| Where the app runs | `EXPO_PUBLIC_API_URL` |
+|---|---|
+| iOS simulator on the same machine | `http://localhost:5241` |
+| Android emulator | `http://10.0.2.2:5241` |
+| Expo Go on a phone (same Wi-Fi) | `http://<your-computer-ip>:5241` |
 
 ## Run
 
 ```bash
-npm start                # Expo dev server (QR for Expo Go)
-npm run android          # Android emulator
-npm run ios              # iOS simulator (macOS only)
-npm run web              # web (limited)
-```
-
-## Type-check
-
-```bash
-npx tsc --noEmit
+npm start            # Expo dev server — scan the QR code with Expo Go
+npm run android      # native build on an Android emulator / device
+npm run ios          # native build on the iOS simulator (macOS only)
+npm run web          # web preview (limited)
+npx tsc --noEmit     # type-check
 ```
 
 ## Project layout
 
 ```
 src/
-  api/          # backend wrappers (auth, posts, tags, interactions)
-  components/   # PostCard, PostDetail, ScreenHeader, CustomTabBar, Avatar
-  screens/      # Feed, Search, CreatePost, Profile, Login, Register
-  navigation/   # RootNavigator (auth stack ↔ main tabs)
-  store/        # AuthContext, TabSwipeContext
-  hooks/        # useViewTimeTracker
-  constants/    # colors, types
+  api/          backend calls: auth, posts, tags, interactions, analytics
+  components/   PostCard, PostDetail, ScreenHeader, CustomTabBar, Avatar
+  screens/      Feed, Search, CreatePost, Profile, Analytics, Login, Register
+  navigation/   RootNavigator — auth stack ↔ main tabs
+  store/        AuthContext, LanguageContext, TabSwipeContext
+  hooks/        useViewTimeTracker
+  constants/    colours, translations, types
+designs/        design mockups
 ```
 
-See [CLAUDE.md](./CLAUDE.md) for the full backend API contract and design system reference.
+[CLAUDE.md](./CLAUDE.md) has the full backend API contract and the design-system reference.
+
+## Tech stack
+
+React Native 0.81, Expo SDK 54 (New Architecture), TypeScript, React Navigation 7 (native stack + material top tabs), Reanimated, Gesture Handler, react-native-gifted-charts, AsyncStorage.
