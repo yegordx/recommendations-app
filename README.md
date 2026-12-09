@@ -2,7 +2,7 @@
 
 A React Native + Expo app for a personalised news feed. You read short posts in a "For You" feed, like them, search, write your own posts and see your activity. Every action, down to how long a post stayed on screen, goes to the backend and shapes your next feed.
 
-The backend and the recommendation engine live in a separate repository: [RecommendationApi](https://github.com/yegordx/RecommendationApi).
+The backend and the recommendation engine live in a separate repository: [recommendations-api](https://github.com/yegordx/recommendations-api).
 
 | Feed · Ukrainian | Search · Ukrainian | Profile · English | Analytics · English |
 |---|---|---|---|
@@ -36,7 +36,7 @@ The app talks only to `backend-api`. The JWT is kept in AsyncStorage; when the b
 
 ## Setup
 
-You need Node.js 20+, the [RecommendationApi](https://github.com/yegordx/RecommendationApi) backend running, and either Expo Go on a phone or an Android emulator / iOS simulator.
+You need Node.js 20+, the [recommendations-api](https://github.com/yegordx/recommendations-api) backend running, and either Expo Go on a phone or an Android emulator / iOS simulator.
 
 ```bash
 npm install
