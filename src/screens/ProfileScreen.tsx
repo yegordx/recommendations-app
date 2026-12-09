@@ -41,13 +41,11 @@ export function ProfileScreen() {
       </View>
 
       <Text style={styles.username}>@{user?.name ?? 'user'}</Text>
-      <Text style={styles.bio}>{t.bio}</Text>
 
       <View style={styles.statsRow}>
         {[
           { label: t.statPosts, value: String(posts.length) },
-          { label: t.statFollowers, value: '1.2K' },
-          { label: t.statFollowing, value: '130' },
+          { label: t.statLikes, value: String(posts.reduce((sum, p) => sum + (p.likeCount ?? 0), 0)) },
         ].map((s) => (
           <View key={s.label} style={styles.statItem}>
             <Text style={styles.statNum}>{s.value}</Text>
@@ -55,10 +53,6 @@ export function ProfileScreen() {
           </View>
         ))}
       </View>
-
-      <TouchableOpacity style={styles.editBtn}>
-        <Text style={styles.editBtnText}>{t.editProfile}</Text>
-      </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.analyticsBtn}
@@ -103,21 +97,10 @@ const styles = StyleSheet.create({
   },
   avatarIcon: { fontSize: 40 },
   username: { color: Colors.white, fontWeight: '700', fontSize: 18, marginBottom: 4 },
-  bio: { color: Colors.secondaryText, fontStyle: 'italic', fontSize: 13, textAlign: 'center', marginBottom: 16 },
   statsRow: { flexDirection: 'row', gap: 32, marginBottom: 20 },
   statItem: { alignItems: 'center' },
   statNum: { color: Colors.white, fontWeight: '700', fontSize: 18 },
   statLabel: { color: Colors.secondaryText, fontSize: 12 },
-  editBtn: {
-    backgroundColor: Colors.white,
-    borderRadius: 24,
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    width: '100%',
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-  editBtnText: { color: Colors.background, fontWeight: '600', fontSize: 15 },
   analyticsBtn: {
     flexDirection: 'row',
     alignItems: 'center',

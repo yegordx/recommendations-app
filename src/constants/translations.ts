@@ -19,11 +19,8 @@ export const translations = {
     nothingFound: 'Нічого не знайдено',
 
     // ProfileScreen
-    bio: '«Дослідник, творець і любитель кави»',
     statPosts: 'пости',
-    statFollowers: 'підписники',
-    statFollowing: 'підписки',
-    editProfile: 'Редагувати профіль',
+    statLikes: 'вподобання',
     accountAnalytics: 'Аналітика акаунту',
     yourPosts: 'ВАШІ ЗАПИСИ',
 
@@ -85,11 +82,8 @@ export const translations = {
     nothingFound: 'Nothing found',
 
     // ProfileScreen
-    bio: '«Explorer, creator and coffee lover»',
     statPosts: 'posts',
-    statFollowers: 'followers',
-    statFollowing: 'following',
-    editProfile: 'Edit Profile',
+    statLikes: 'likes',
     accountAnalytics: 'Account Analytics',
     yourPosts: 'YOUR POSTS',
 
@@ -146,11 +140,8 @@ export type Translations = {
   results: (n: number) => string;
   popularTopics: string;
   nothingFound: string;
-  bio: string;
   statPosts: string;
-  statFollowers: string;
-  statFollowing: string;
-  editProfile: string;
+  statLikes: string;
   accountAnalytics: string;
   yourPosts: string;
   passwordPlaceholder: string;

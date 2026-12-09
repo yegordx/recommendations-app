@@ -12,6 +12,8 @@ import { useLanguage } from '../store/LanguageContext';
 
 const SCREEN_W = Dimensions.get('window').width;
 const CHART_W = SCREEN_W - 32;
+// gifted-charts draws the y-axis labels outside `width`, so the plot gets the card width minus padding and labels
+const PLOT_W = CHART_W - 48 - 40;
 
 
 const TYPE_COLORS: Record<string, string> = {
@@ -95,7 +97,7 @@ export function AnalyticsScreen() {
             {barData.length > 0 ? (
               <BarChart
                 data={barData}
-                width={CHART_W - 48}
+                width={PLOT_W}
                 height={160}
                 barWidth={36}
                 barBorderRadius={6}
@@ -123,6 +125,7 @@ export function AnalyticsScreen() {
                   donut
                   radius={80}
                   innerRadius={50}
+                  innerCircleColor={Colors.card}
                   centerLabelComponent={() => (
                     <Text style={styles.pieCenter}>{pieData.length}{'\n'}{t.topicsUnit}</Text>
                   )}
@@ -150,8 +153,11 @@ export function AnalyticsScreen() {
                   data={lineViews}
                   data2={lineLikes}
                   data3={lineSaves}
-                  width={CHART_W - 48}
+                  width={PLOT_W}
                   height={160}
+                  initialSpacing={12}
+                  endSpacing={12}
+                  spacing={Math.max(20, (PLOT_W - 24) / Math.max(1, lineViews.length - 1))}
                   color1={TYPE_COLORS.View}
                   color2={TYPE_COLORS.Like}
                   color3={TYPE_COLORS.Save}

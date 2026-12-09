@@ -4,9 +4,11 @@ A React Native + Expo app for a personalised news feed. You read short posts in 
 
 The backend and the recommendation engine live in a separate repository: [RecommendationApi](https://github.com/yegordx/RecommendationApi).
 
-| Design mockups | | |
-|---|---|---|
-| <img src="designs/FYPjpg.jpg" width="240"> | <img src="designs/Search.jpg" width="240"> | <img src="designs/Profile.jpg" width="240"> |
+| Feed · Ukrainian | Search · Ukrainian | Profile · English | Analytics · English |
+|---|---|---|---|
+| <img src="docs/screenshots/feed-ua.png" width="200"> | <img src="docs/screenshots/search-ua.png" width="200"> | <img src="docs/screenshots/profile-en.png" width="200"> | <img src="docs/screenshots/analytics-en.png" width="200"> |
+
+The interface switches between Ukrainian and English with the button in the header; posts stay in the language they were written in. Screenshots: web build with the Ukrainian demo data from the backend repository.
 
 ## Features
 
@@ -70,7 +72,8 @@ src/
   store/        AuthContext, LanguageContext, TabSwipeContext
   hooks/        useViewTimeTracker
   constants/    colours, translations, types
-designs/        design mockups
+docs/screenshots/  screenshots for this README
+designs/        early design mockups
 ```
 
 [CLAUDE.md](./CLAUDE.md) has the full backend API contract and the design-system reference.

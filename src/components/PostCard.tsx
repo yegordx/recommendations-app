@@ -4,17 +4,20 @@ import { PostResponse } from '../constants/types';
 import { Avatar } from './Avatar';
 import { Colors } from '../constants/colors';
 import { postInteraction } from '../api/interactions';
+import { useLanguage } from '../store/LanguageContext';
+import { Language } from '../constants/translations';
 
 type Props = {
   post: PostResponse;
   onPress?: () => void;
 };
 
-function timeAgo(iso: string): string {
+function timeAgo(iso: string, language: Language): string {
   const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
-  if (diff < 3600) return `${Math.floor(diff / 60)} хв тому`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)} год тому`;
-  return `${Math.floor(diff / 86400)} дн тому`;
+  const [m, h, d] = language === 'en' ? ['min ago', 'h ago', 'd ago'] : ['хв тому', 'год тому', 'дн тому'];
+  if (diff < 3600) return `${Math.floor(diff / 60)} ${m}`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)} ${h}`;
+  return `${Math.floor(diff / 86400)} ${d}`;
 }
 
 function formatCount(n: number): string {
@@ -23,6 +26,7 @@ function formatCount(n: number): string {
 }
 
 export function PostCard({ post, onPress }: Props) {
+  const { language } = useLanguage();
   const [liked, setLiked] = useState(false);
   const likeCount = (post.likeCount ?? 0) + (liked ? 1 : 0);
 
@@ -47,7 +51,7 @@ export function PostCard({ post, onPress }: Props) {
           <Avatar name={post.ownerName} size={36} borderRadius={10} />
           <Text style={styles.username}>@{post.ownerName}</Text>
         </View>
-        <Text style={styles.time}>{timeAgo(post.createdAt)}</Text>
+        <Text style={styles.time}>{timeAgo(post.createdAt, language)}</Text>
       </View>
 
       <Text style={styles.body}>{post.body}</Text>
